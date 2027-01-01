@@ -1,7 +1,5 @@
 # Changelog
 
-## Unreleased
-
 ## [1.3.0](https://github.com/cliff-format/cliff-translation-kit/releases/tag/v1.3.0) — 2027-01-01
 
 CLIFF Translation Kit brings translation and independent review to your AI client. This first public release includes a single-file installer for Windows, macOS, and Linux.
