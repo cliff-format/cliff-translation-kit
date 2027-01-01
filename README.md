@@ -35,11 +35,12 @@ node cliff-translation-kit.mjs
 ```
 
 1. Use the arrow keys and Space to select clients. Press Enter to continue.
-2. Accept `./translation` or enter a dedicated workspace path. The installer
+2. The installer shows the full path to `cliff-translate` in your home
+   directory. Press Enter to accept it or enter a custom path. The installer
    checks each local service without calling a model.
-3. Copy [the sample file](samples/ui.en-US.cliff) to
-   `translation/projects/demo/ui.en-US.cliff`. Create `demo/` first.
-4. Open **translation/** in your [client](docs/clients.md) and start a new
+3. In the workspace, create `projects/demo/` and copy
+   [the sample file](samples/ui.en-US.cliff) into it.
+4. Open the workspace root in your [client](docs/clients.md) and start a new
    conversation. Review the project configuration before granting access.
 
 > Use scan to list the files in projects/demo. Report the target languages

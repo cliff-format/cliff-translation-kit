@@ -12,12 +12,15 @@ test('interactive single-file installer accepts piped input without arguments', 
   const temp = mkdtempSync(join(tmpdir(), 'cliff-interactive-'));
   t.after(() => rmSync(temp, {recursive:true, force:true, maxRetries:5}));
   const installer = join(temp, 'setup.mjs');
+  const home = join(temp, 'test home');
+  mkdirSync(home);
+  const env = {...process.env, HOME:home, USERPROFILE:home};
   execFileSync(process.execPath, [source, 'build', installer], {cwd:temp, windowsHide:true, timeout:15000});
 
   function run(cwd, input, checks) {
     mkdirSync(cwd, {recursive:true});
     const result = spawnSync(process.execPath, [installer],
-      {cwd, input, encoding:'utf8', windowsHide:true, timeout:20000});
+      {cwd, input, env, encoding:'utf8', windowsHide:true, timeout:20000});
     assert.ifError(result.error);
     const output = result.stdout + result.stderr;
     assert.equal(result.status, 0, output);
@@ -71,13 +74,15 @@ test('interactive single-file installer accepts piped input without arguments', 
     assert.match(output, /agy --agent cliff-translator/);
   });
 
-  await t.test('back, a default path and a read-only check preserve existing project files', () => {
+  await t.test('the default workspace uses the home directory and preserves existing projects', () => {
     const cwd = join(temp, 'back');
-    const dir = join(cwd, 'translation');
+    const dir = join(home, 'cliff-translate');
     const projects = join(dir, 'projects');
     mkdirSync(projects, {recursive:true});
     writeFileSync(join(projects, 'demo.md'), '# Draft\n');
     const output = run(cwd, '1\nb\n6\n\n', 1);
+    assert.ok(output.split(/\r?\n/).includes('Default directory: ' + dir), output);
+    assert.deepEqual(readdirSync(cwd), []);
     assert.deepEqual(readdirSync(dir).sort(), ['.cliff', 'projects']);
     assert.deepEqual(readdirSync(projects), ['demo.md']);
     assert.equal(readFileSync(join(projects, 'demo.md'), 'utf8'), '# Draft\n');

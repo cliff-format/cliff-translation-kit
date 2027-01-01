@@ -45,6 +45,8 @@
 
 ### Changed
 
+- Show the full path to the default `cliff-translate` workspace in the
+  user's home directory, regardless of where the installer runs.
 - Use English for the installer wizard, command help, diagnostics and
   client launch instructions.
 - Require context evidence for Copilot review of repeated text with distinct uses. Isolate source readings by scene when translations coincide and allow correction of incomplete ticket submissions.

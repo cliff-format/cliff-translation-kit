@@ -7,10 +7,14 @@ below from its directory. From a source checkout, use the root script.
 
 Run `node cliff-translation-kit.mjs` for the interactive menu. Use Space or
 number keys to toggle clients. In a plain terminal, enter names separated
-by spaces or commas. Press Enter to accept `./translation`, Tab to complete
-a path, `b` to go back or `q` to cancel at the path prompt.
+by spaces or commas. The installer displays the full path to `cliff-translate`
+in your home directory. Typical defaults are `C:\Users\Alex\cliff-translate`
+on Windows, `/Users/alex/cliff-translate` on macOS and
+`/home/alex/cliff-translate` on Linux. Press Enter to accept the path,
+Tab to complete a custom path, `b` to go back or `q` to cancel.
 
-For scripts, install one adapter at a time. Replace `codex` with any
+For scripts, install one adapter at a time. The examples below explicitly
+use `./translation` relative to the current directory. Replace `codex` with any
 [installer argument](../README.md#choose-a-client).
 
 ```sh
