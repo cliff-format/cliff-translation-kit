@@ -1,17 +1,31 @@
-# Node.js 启动方式
+# Node.js launcher
 
-翻译工作区只包含启动器和工具依赖。启动器在本机寻找 **Node.js 22.14 或更高版本**，不安装软件，不修改系统环境变量。每次启动都重新检查候选路径和版本，Codex 更新后通常无需调整工作区。
+The Codex adapter needs **Node.js 22.14 or later**. It includes the launcher
+and tool dependencies. The launcher checks local runtimes on each start
+without installing software or changing system environment variables.
 
-## 查找顺序
+## Runtime search order
 
-1. 优先读取 Codex 提供的 `CODEX_MCP_NODE_PATH`。工作区通过 [MCP 的 env_vars 配置](https://developers.openai.com/codex/mcp/) 将运行时路径转交给本地服务。Node REPL、Shell 和浏览器工具均可保持关闭。
-2. 如果该路径缺失或版本不合适，检查 Codex 的其他运行时路径和本地缓存。该做法参考了 OpenAI 的 [Windows 启动器](https://github.com/openai/codex-security/blob/main/plugins/codex-security/scripts/launch_codex_security_mcp.cmd)和 [macOS、Linux 启动器](https://github.com/openai/codex-security/blob/main/plugins/codex-security/scripts/launch_codex_security_mcp)。不同客户端可提供不同的运行环境。
-3. 最后检查系统 `PATH` 中的 Node.js。仅安装独立 Codex CLI 的环境也能通过这种方式使用工具。
+1. Check `CODEX_MCP_NODE_PATH` supplied by Codex through the
+   [MCP environment configuration](https://developers.openai.com/codex/mcp/).
+   You can keep the Node REPL, shell and browser tools disabled.
+2. If that runtime is missing or incompatible, try other Codex runtime
+   locations and local caches. Available locations depend on the client.
+3. Look for Node.js on the system `PATH`. This also works with a standalone
+   Codex CLI installation.
 
-Windows 使用 [launch.cmd](launch.cmd)。macOS 和 Linux 使用 [launch](launch) 和系统的 `/bin/sh`。两者都会先执行 [check.cjs](check.cjs) 确认版本，保留标准输入和标准输出供 MCP 通信。工具入口是 [server.mjs](../tools/server.mjs)。
+Windows uses [launch.cmd](launch.cmd). macOS and Linux use [launch](launch)
+with `/bin/sh`. Both launchers run [check.cjs](check.cjs) to verify the
+version before starting [server.mjs](../tools/server.mjs). Standard input
+and output carry MCP messages.
 
-## 启动失败
+## Troubleshooting
 
-- 如果 Codex 提示未找到兼容的 Node.js，请从 [Node.js 官网](https://nodejs.org/) 安装支持的 LTS 版本，完全退出并重启 Codex。确认可在新终端运行 `node --version`，再打开工作区并新建会话。
-- 如果 Windows 上的桌面运行时不可执行，启动器会尝试其他候选路径。系统 Node.js 也可用作后备。
-- 如果 macOS 或 Linux 上的启动文件缺少执行位，在工作区根目录执行 `chmod +x .codex/runtime/launch`，或重新解压原始归档。
+- **No compatible runtime**. Install a supported [Node.js LTS release](https://nodejs.org/).
+  Run `node --version` in a new terminal, quit Codex completely, then reopen
+  the workspace and start a new conversation.
+- **Windows desktop runtime fails to start**. The launcher tries the
+  remaining candidates, including a system Node.js installation.
+- **Permission denied on macOS or Linux**. Extract the original archive
+  to a local directory that allows execution. If a trusted copy lost its
+  executable bit, run `chmod +x .codex/runtime/launch` from the workspace root.

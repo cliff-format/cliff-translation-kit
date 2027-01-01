@@ -163,6 +163,9 @@ test('distributed installer matches the source build', t => {
   const shipped = unpack(read(root, 'dist/cliff-translation-kit.mjs'));
   assert.equal(shipped.wrapper, built.wrapper);
   assert.deepEqual(shipped.files, built.files);
+  for (const [path, content] of Object.entries(shipped.files)) {
+    if (path.endsWith('/README.md')) assert.doesNotMatch(content, /\p{Script=Han}/u, path);
+  }
 });
 
 test('source and standalone installer advertise the same kit and expose distinct commands', t => {
