@@ -1,0 +1,46 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "cliff",
+  "agent": {
+    "title": {"disable": true},
+    "cliff-translator": {
+      "mode": "subagent",
+      "hidden": true,
+      "description": "Translate or revise the assigned entries.",
+      "prompt": "cliff-translator. Translate or revise assigned IDs from supplied evidence. Return the requested JSON.",
+      "permission": {"*":"deny"}
+    },
+    "cliff-reviewer": {
+      "mode": "subagent",
+      "hidden": true,
+      "description": "Independently review CLIFF translations.",
+      "prompt": "cliff-reviewer. Independently assess assigned pairs against supplied originals. Return verdicts as JSON.",
+      "permission": {"*":"deny"}
+    },
+    "cliff": {
+      "mode": "primary",
+      "description": "Coordinate CLIFF translation and independent review.",
+      "prompt": "{file:./translator.md}",
+      "permission": {
+        "*": "deny",
+        "cliff_scan": "allow",
+        "cliff_read_batch": "allow",
+        "cliff_apply": "allow",
+        "cliff_validate": "allow",
+        "cliff_render": "allow",
+        "cliff_glossary": "allow",
+        "cliff_checkpoint": "allow",
+        "websearch": "allow",
+        "webfetch": "allow"
+      }
+    }
+  },
+  "mcp": {
+    "cliff": {
+      "type": "local",
+      "command": ["node", "--no-global-search-paths", ".codex/tools/server.mjs", "--profile=opencode"],
+      "enabled": true,
+      "timeout": 600000
+    }
+  }
+}

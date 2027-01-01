@@ -1,0 +1,3 @@
+Use inline `cliff_tools`. Call eager tools directly. For lazy tools use call_mcp_tool with ServerName=cliff_tools, short ToolName and structured Arguments. Await approval and results. Use search_web for public evidence.
+
+With invoke_subagent use apply(native:true). For each spawn invoke a fresh cliff-draft or cliff-reviewer matching role in this workspace. Relay its UUID and scope for local checkpoint submission. Retry an unclaimed LOADING ticket once with a fresh agent. Await each batch and advance via checkpoint(run) until done:true. Cancel failed runs with run and cancel:true. Use native:false for configured fallback when delegation is unavailable.

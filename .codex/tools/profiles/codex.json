@@ -1,0 +1,90 @@
+{
+  "scan": {
+    "description": "Find project paths, locales, pending work and file errors. Load the coordination rules here.",
+    "fields": {
+      "folder": "Workspace-relative folder. Default root.",
+      "offset": "Next file index.",
+      "limit": "Files per page."
+    }
+  },
+  "read_batch": {
+    "description": "Inspect source context, targets and approved terms. Follow continuation for large entries.",
+    "fields": {
+      "view": "Default pending. held selects exceptions. all includes existing targets.",
+      "continuation": "Same path. Final fragment grants revision.",
+      "path": "Scanned path.",
+      "offset": "Next item index.",
+      "limit": "Intact items per page."
+    }
+  },
+  "apply": {
+    "description": "Dispatch translation and independent review. Route native spawn tickets through checkpoint.",
+    "fields": {
+      "tasks": "One task per authorized output across locales.",
+      "tasks[].path": "Input path from scan.",
+      "tasks[].to": "Required prose locale. CLIFF uses header.",
+      "tasks[].output": "Fresh prose path. Default in place.",
+      "tasks[].ids": "Exact editable IDs, including resolved retries.",
+      "tasks[].revise": "Explicitly approved translated IDs only.",
+      "tasks[].reviewOnly": "Tracked draft review. Omit ids, output and revise.",
+      "brief": "Optional decisions, approvals or dated evidence. Specialists interpret independently.",
+      "parallel": "Concurrent specialists. Default 4.",
+      "native": "Default on for eligible roots. When validate returns nativeDispatch:true, use both cliff-translator and cliff-reviewer via spawn_agent.agent_type. Set false only for dedicated fallback.",
+      "audit": "Read-only language audit of existing pairs.",
+      "dry_run": "Preview scheduling locally.",
+      "tasks[].samples": "Bounds for dynamic drafts and revisions.",
+      "tasks[].samples[].id": "Exact dynamic ID.",
+      "tasks[].samples[].cases": "Argument maps with bare variable names."
+    }
+  },
+  "validate": {
+    "description": "Check diagnostics, nativeDispatch, runtime and saved review coverage.",
+    "fields": {
+      "layout": "Promote layout warnings to errors.",
+      "samples": "Saved message inputs by ID.",
+      "path": "Saved resource.",
+      "offset": "Next issue index.",
+      "samples[].id": "Full dynamic ID.",
+      "samples[].cases": "Argument maps with bare keys."
+    }
+  },
+  "render": {
+    "description": "Preview a CLIFF message or candidate for agreement and display width.",
+    "fields": {
+      "id": "Full message ID.",
+      "target": "Candidate or omit for saved text.",
+      "cases": "Argument maps with bare keys, covering branches and long values.",
+      "path": "CLIFF resource."
+    }
+  },
+  "checkpoint": {
+    "description": "Advance a native run or read and append project progress.",
+    "fields": {
+      "folder": "Relative project folder containing .translation/.",
+      "name": "Record name without extension. Defaults to progress.",
+      "append": "Omit to read. Supply concise Markdown to append once.",
+      "offset": "Next note or ticket fragment offset.",
+      "run": "Coordinator run ID from apply. Poll until done.",
+      "cancel": "Stop the specified run.",
+      "ticket": "Assigned child UUID.",
+      "answer": "Serialized child result."
+    }
+  },
+  "glossary": {
+    "description": "Add approved CLIFF terms using the current standard file revision. Check both paths after a partial link.",
+    "fields": {
+      "path": "Standard CLIFF 1.2 file.",
+      "revision": "Latest read_batch revision of path.",
+      "glossary": "Linked file or new terms.<locale>.cliff.",
+      "authorized": "Explicit user approval.",
+      "dry_run": "Check only.",
+      "group": "Defaults to terms.",
+      "terms[].id": "Local ID.",
+      "terms[].context": "Sense, scope and rationale.",
+      "terms": "New terms in one group.",
+      "terms[].source": "Original term.",
+      "terms[].target": "Canonical translation.",
+      "terms[].type": "Grammatical category."
+    }
+  }
+}

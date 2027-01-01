@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "tools": {
+      "command": "node",
+      "args": ["--no-global-search-paths", "${PLUGIN_ROOT}/../../../.codex/tools/server.mjs", "--profile=antigravity"],
+      "tools": {
+        "scan": {"eager": true}
+      }
+    }
+  }
+}

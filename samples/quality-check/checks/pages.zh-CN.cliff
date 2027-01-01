@@ -1,0 +1,16 @@
+CLIFF 1.2
+namespace: audit
+clan: pages
+source-language: en-US
+target-language: zh-CN
+
+[buttons]
+type: label
+
+<First>
+source: "First"
+status: initial
+
+<Second>
+source: "Second"
+status: initial

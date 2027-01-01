@@ -1,0 +1,1 @@
+Use the active agent's cliff_ tools, e.g. cliff_read_batch. Call cliff_apply with tasks by default. The plugin dispatches specialists on the active model. Report denied operations. Use websearch and webfetch for public evidence.

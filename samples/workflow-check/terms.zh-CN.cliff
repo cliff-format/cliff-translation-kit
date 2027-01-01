@@ -1,0 +1,15 @@
+CLIFF 1.2
+namespace: demo
+clan: terms
+source-language: en-US
+target-language: zh-CN
+variant: glossary
+
+[terms]
+
+<NorthQuay>
+source: "North Quay"
+target: "北堤站"
+type: proper-noun
+context: "虚构车站名称；按项目指定译名统一使用。"
+status: translated

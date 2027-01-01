@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "cliff": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["--no-global-search-paths", ".codex/tools/server.mjs", "--profile=copilot"],
+      "tools": ["scan", "read_batch", "apply", "validate", "render", "checkpoint", "glossary"]
+    },
+    "cliff_draft": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["--no-global-search-paths", ".codex/tools/server.mjs", "--profile=copilot", "--worker=cliff-draft"],
+      "tools": ["checkpoint"]
+    },
+    "cliff_reviewer": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["--no-global-search-paths", ".codex/tools/server.mjs", "--profile=copilot", "--worker=cliff-reviewer"],
+      "tools": ["checkpoint"]
+    }
+  }
+}

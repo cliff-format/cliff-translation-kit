@@ -1,0 +1,35 @@
+#!/bin/sh
+set -eu
+unset NODE_OPTIONS NODE_PATH
+runtime=${0%/*}
+
+try_node() {
+  case "$1" in /*) ;; *) return 0 ;; esac
+  if [ -f "$1" ] && [ -x "$1" ] &&
+     "$1" --no-global-search-paths "$runtime/check.cjs" </dev/null >/dev/null 2>&1; then
+    exec "$1" --no-global-search-paths "$runtime/../tools/server.mjs"
+  fi
+}
+
+try_node "${CODEX_MCP_NODE_PATH:-}"
+try_node "${CODEX_BROWSER_USE_NODE_PATH:-}"
+if [ -n "${CODEX_ELECTRON_RESOURCES_PATH:-}" ]; then
+  try_node "$CODEX_ELECTRON_RESOURCES_PATH/cua_node/bin/node"
+fi
+for cli in "${CODEX_APP_RUNTIME_CLI_PATH:-}" "${CODEX_CLI_PATH:-}"; do
+  case "$cli" in /*) try_node "${cli%/*}/cua_node/bin/node" ;; esac
+done
+cache=${XDG_CACHE_HOME:-${HOME:+$HOME/.cache}}
+if [ -n "$cache" ]; then
+  try_node "$cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node"
+fi
+
+# Only use absolute PATH entries. Leave stdin available for the MCP handshake.
+remaining=${PATH:-}
+while [ -n "$remaining" ]; do
+  dir=${remaining%%:*}
+  case "$dir" in /*) try_node "$dir/node" ;; esac
+  case "$remaining" in *:*) remaining=${remaining#*:} ;; *) break ;; esac
+done
+echo 'CLIFF needs Node.js 22.14 or later. Update Codex or install Node.js, then restart Codex.' >&2
+exit 127

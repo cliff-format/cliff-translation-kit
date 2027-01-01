@@ -1,0 +1,15 @@
+CLIFF 1.2
+namespace: studio
+clan: scene-terms
+source-language: en-US
+target-language: zh-CN
+variant: glossary
+
+[landmarks]
+type: proper-noun
+
+<Gate>
+source: "North Gate"
+target: "朔门"
+context: "Map location. Use the same name in dialogue and map labels."
+status: final

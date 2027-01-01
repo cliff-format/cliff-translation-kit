@@ -1,0 +1,61 @@
+{
+  "scan": {
+    "description": "Find project paths and counts. Terminal input accepts folder and offset."
+  },
+  "read_batch": {
+    "description": "Fetch context for a project path. Reuse path with continuation in tool_input.",
+    "fields": {
+      "continuation": "Continue the same path until the page is complete."
+    }
+  },
+  "apply": {
+    "description": "Dispatch translation and review. Use Task in Agents Window or structured tool_input in Terminal UI.",
+    "fields": {
+      "tasks": "One task per authorized output across locales.",
+      "tasks[].path": "Input path from scan.",
+      "tasks[].to": "Required prose locale. CLIFF uses header.",
+      "tasks[].output": "Fresh prose path. Default in place.",
+      "tasks[].ids": "Exact editable IDs, including resolved retries.",
+      "tasks[].revise": "Explicitly approved translated IDs only.",
+      "tasks[].reviewOnly": "Tracked draft review. Omit ids, output and revise.",
+      "brief": "Optional decisions, approvals or dated evidence. Specialists interpret independently.",
+      "parallel": "Concurrent specialists. Default 4.",
+      "native": "Agents Window: true for Task dispatch. Omit in the terminal.",
+      "audit": "Read-only language audit of existing pairs.",
+      "dry_run": "Preview scheduling locally.",
+      "tasks[].samples": "Bounds for dynamic drafts and revisions.",
+      "tasks[].samples[].id": "Exact dynamic ID.",
+      "tasks[].samples[].cases": "Argument maps with bare variable names."
+    }
+  },
+  "validate": {
+    "description": "Check diagnostics and saved coverage after Tasks finish.",
+    "fields": {
+      "samples": "Supply {id,cases} objects in an array."
+    }
+  },
+  "render": {
+    "description": "Preview CLIFF branches and width with cases in the input object.",
+    "fields": {
+      "cases": "JSON array of argument maps, e.g. [{\"name\":\"Li\"}]. Use bare keys."
+    }
+  },
+  "checkpoint": {
+    "description": "Poll run after Task submissions, exchange a worker ticket or manage notes.",
+    "fields": {
+      "run": "Coordinator run ID from apply. Poll until done.",
+      "cancel": "Stop the specified run.",
+      "ticket": "Assigned child UUID.",
+      "answer": "Serialized child result.",
+      "offset": "Next note or ticket fragment offset."
+    }
+  },
+  "glossary": {
+    "description": "Link approved terms with a fresh revision. Serialize shared edits.",
+    "fields": {
+      "path": "Standard CLIFF 1.2 resource that uses the glossary.",
+      "revision": "Copy revision from read_batch(path) on the standard file.",
+      "terms[].id": "Local term name, e.g. MoonPier."
+    }
+  }
+}

@@ -1,0 +1,27 @@
+CLIFF 1.2
+namespace: sample
+clan: settings
+source-language: zh-CN
+target-language: en-US
+format: mf2
+
+[actions]
+type: label
+
+<save>
+source: "保存设置"
+target: "Save settings"
+status: translated
+
+<cancel>
+source: "取消"
+target: "Cancel"
+status: reviewed
+
+[account]
+type: prompt
+
+<welcome>
+source: "欢迎回来，{$name}！"
+target: "Welcome back, {$name}!"
+status: translated

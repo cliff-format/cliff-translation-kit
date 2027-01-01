@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "cliff": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["--no-global-search-paths", "${workspaceFolder}/.codex/tools/server.mjs", "--profile=grok"]
+    }
+  }
+}

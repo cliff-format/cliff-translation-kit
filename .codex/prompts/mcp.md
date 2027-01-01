@@ -1,0 +1,1 @@
+Use the client's tool discovery for the required CLIFF operation. Match advertised names by suffix. Keep one connection per batch. Send structured arguments, parse JSON text results and follow recovery on isError. Use available web tools for public evidence.

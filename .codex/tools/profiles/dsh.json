@@ -1,0 +1,59 @@
+{
+  "scan": {
+    "description": "List project files and counts. Pass next as numeric offset."
+  },
+  "read_batch": {
+    "description": "Read source context and approved terms. Pass continuation as a string.",
+    "fields": {
+      "continuation": "Keep the same path. Finish all fragments before apply."
+    }
+  },
+  "apply": {
+    "description": "Dispatch to DSH translation and review presets. Send tasks as a JSON array and flags as booleans.",
+    "fields": {
+      "tasks": "One task per authorized output across locales.",
+      "tasks[].path": "Input path from scan.",
+      "tasks[].to": "Required prose locale. CLIFF uses header.",
+      "tasks[].output": "Fresh prose path. Default in place.",
+      "tasks[].ids": "Exact editable IDs, including resolved retries.",
+      "tasks[].revise": "Explicitly approved translated IDs only.",
+      "tasks[].reviewOnly": "Tracked draft review. Omit ids, output and revise.",
+      "brief": "Optional decisions, approvals or dated evidence. Specialists interpret independently.",
+      "parallel": "Concurrent specialists. Default 4.",
+      "native": "Omit. The adapter selects the specialist channel.",
+      "audit": "Read-only language audit of existing pairs.",
+      "dry_run": "Preview scheduling locally.",
+      "tasks[].samples": "Bounds for dynamic drafts and revisions.",
+      "tasks[].samples[].id": "Exact dynamic ID.",
+      "tasks[].samples[].cases": "Argument maps with bare variable names."
+    }
+  },
+  "validate": {
+    "description": "Check saved review and runtime results with JSON samples.",
+    "fields": {
+      "samples": "Array of {id,cases} objects for saved dynamic targets."
+    }
+  },
+  "render": {
+    "description": "Preview branches and width with an array of argument maps.",
+    "fields": {
+      "cases": "Argument objects without $ in keys, e.g. [{\"count\":2,\"name\":\"Li\"}]."
+    }
+  },
+  "checkpoint": {
+    "description": "Read progress by offset or append one Markdown string.",
+    "fields": {
+      "offset": "Next note offset.",
+      "append": "Markdown to append. Omit to read."
+    }
+  },
+  "glossary": {
+    "description": "Link new approved terms using a terms array and authorized:true.",
+    "fields": {
+      "glossary": "Linked glossary path or new terms.<locale>.cliff in an existing directory.",
+      "terms[].id": "Local term ID, e.g. NorthGate.",
+      "path": "Standard CLIFF 1.2 resource that uses the glossary.",
+      "revision": "Copy revision from read_batch(path) on the standard file."
+    }
+  }
+}

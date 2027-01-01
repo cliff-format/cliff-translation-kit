@@ -1,0 +1,60 @@
+{
+  "scan": {
+    "description": "List files, locales and errors under a project folder."
+  },
+  "read_batch": {
+    "description": "Read context and terms for one CLIFF plugin resource.",
+    "fields": {
+      "view": "pending excludes held and existing targets. all includes them.",
+      "continuation": "Use the same path with this token for remaining fragments."
+    }
+  },
+  "apply": {
+    "description": "Request translation and review through sampling or configured commands. Report denied operations.",
+    "fields": {
+      "tasks": "One task per authorized output across locales.",
+      "tasks[].path": "Input path from scan.",
+      "tasks[].to": "Required prose locale. CLIFF uses header.",
+      "tasks[].output": "Fresh prose path. Default in place.",
+      "tasks[].ids": "Exact editable IDs, including resolved retries.",
+      "tasks[].revise": "Explicitly approved translated IDs only.",
+      "tasks[].reviewOnly": "Tracked draft review. Omit ids, output and revise.",
+      "brief": "Optional decisions, approvals or dated evidence. Specialists interpret independently.",
+      "parallel": "Concurrent specialists. Default 4.",
+      "native": "Omit. The adapter selects the specialist channel.",
+      "audit": "Read-only language audit of existing pairs.",
+      "dry_run": "Preview scheduling locally.",
+      "tasks[].samples": "Bounds for dynamic drafts and revisions.",
+      "tasks[].samples[].id": "Exact dynamic ID.",
+      "tasks[].samples[].cases": "Argument maps with bare variable names."
+    }
+  },
+  "validate": {
+    "description": "Check file issues, runtime samples and available specialist channels.",
+    "fields": {
+      "samples": "Group saved MF1/MF2 samples by exact ID."
+    }
+  },
+  "render": {
+    "description": "Preview saved or candidate messages with CLIFF plugin samples.",
+    "fields": {
+      "cases": "JSON array of argument maps with keys without $."
+    }
+  },
+  "checkpoint": {
+    "description": "Read or append progress on this plugin connection.",
+    "fields": {
+      "offset": "Next note offset.",
+      "append": "Markdown to append. Omit to read."
+    }
+  },
+  "glossary": {
+    "description": "Add authorized terms and refresh the linked plugin resource.",
+    "fields": {
+      "glossary": "Linked file or new terms.<locale>.cliff.",
+      "authorized": "true only for explicitly authorized changes.",
+      "path": "Standard CLIFF 1.2 resource that uses the glossary.",
+      "revision": "Copy revision from read_batch(path) on the standard file."
+    }
+  }
+}

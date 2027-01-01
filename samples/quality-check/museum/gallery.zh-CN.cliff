@@ -1,0 +1,30 @@
+CLIFF 1.2
+namespace: demo
+clan: gallery
+source-language: en-US
+target-language: zh-CN
+dependency: ["terms.zh-CN.cliff"]
+
+[walk.exhibit]
+type: label
+max-width: 6
+
+<Hall>
+source: "Lunar Hall"
+target: "月光馆"
+status: translated
+
+[walk]
+type: prompt
+context: "Museum audio guide."
+
+<Guide>
+format: mf1
+source: "{count, plural, =0 {No rooms left} one {# room left} other {# rooms left}}"
+target: "{count, plural, =0 {没有剩余展厅} other {还剩 # 间展厅}}"
+status: translated
+
+<Saved>
+source: "Device ready"
+target: "设备就绪"
+status: final

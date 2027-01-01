@@ -1,0 +1,4 @@
+runtime/launch text eol=lf
+runtime/launch.cmd text eol=crlf
+tools/vendor/* -text
+tools/vendor/cliff-core/* -text

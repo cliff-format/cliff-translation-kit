@@ -1,0 +1,1 @@
+2026-12-30T05:22:34.164Z | 简中本地化完成：gallery 两条 initial 已翻译，Saved 保持 final；月光馆术语已建 glossary 并关联。guide.zh-CN.mdx 已完成，英文原件和文件头保留，保存与删除按钮分别表述。CLIFF、术语表和 MDX 校验均无错误或警告；count=0、1、5 已测试，仅覆盖样例，未运行站点构建。无待翻译 ID。

@@ -1,0 +1,109 @@
+- id: agent-default-model
+  config:
+    provider: deepseek-official
+    model: deepseek-flash
+    reasoningEffort: low
+- id: tool-registry-ptc
+  disabled: true
+- id: tool-web
+  disabled: true
+- id: agent-instructions
+  disabled: true
+- id: tool-skill
+  disabled: true
+- id: tool-subagent-control
+  disabled: true
+- id: session-title-llm
+  disabled: true
+- id: skill-filesystem
+  disabled: true
+- id: working-directory-context
+  config:
+    required: false
+- id: session-environment
+  disabled: true
+- id: tool-result-pruner
+  disabled: true
+- id: spill-policy
+  disabled: true
+- id: agent-preset-registry
+  config:
+    default: cliff
+- insert:
+    - id: preset-cliff-translator
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: cliff-translator
+        name: CLIFF translator
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: 'cliff-translator. Translate or revise assigned IDs from supplied evidence. Return the requested JSON.'
+              complete: true
+              includeRuntimeContext: false
+          - id: tool-registry-native
+            name: '@deepseek-ai/dsh-tool-registry-native'
+            config:
+              allow: []
+    - id: preset-cliff-reviewer
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: cliff-reviewer
+        name: CLIFF reviewer
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: 'cliff-reviewer. Independently assess assigned pairs against supplied originals. Return verdicts as JSON.'
+              complete: true
+              includeRuntimeContext: false
+          - id: tool-registry-native
+            name: '@deepseek-ai/dsh-tool-registry-native'
+            config:
+              allow: []
+    - id: cliff-headless
+      name: cordis:group
+      group: true
+      disabled: !!js "ctx.get('profileContext')?.name !== 'headless'"
+      config: &cliff
+        - id: persona
+          name: '@deepseek-ai/dsh-persona'
+          config:
+            prefix: !!js "process.getBuiltinModule('node:fs').readFileSync('.dsh/translator.md', 'utf8')"
+            complete: true
+            includeRuntimeContext: false
+        - id: tool-registry-native
+          name: '@deepseek-ai/dsh-tool-registry-native'
+          config:
+            allow:
+              - mcp__cliff__scan
+              - mcp__cliff__read_batch
+              - mcp__cliff__apply
+              - mcp__cliff__validate
+              - mcp__cliff__render
+              - mcp__cliff__checkpoint
+              - mcp__cliff__glossary
+              - web_search
+        - id: tool-web
+          name: '@deepseek-ai/dsh-tool-web'
+          config:
+            fetch: false
+        - id: mcp-cliff
+          name: '@deepseek-ai/dsh-mcp-client'
+          config:
+            serverName: cliff
+            transport: stdio
+            command: node
+            args: [--no-global-search-paths, .codex/tools/server.mjs, --profile=dsh]
+            env:
+              CLIFF_NATIVE_REVIEW: !!js "process.getBuiltinModule('node:module').createRequire(process.cwd() + '/.dsh/cliff.yml')('./reviewer.cjs')(ctx)"
+            startupTimeoutMs: 20000
+            failOnStartupError: true
+    - id: preset-cliff
+      name: '@deepseek-ai/dsh-agent-preset'
+      disabled: !!js "ctx.get('profileContext')?.name !== 'web'"
+      config:
+        id: cliff
+        name: CLIFF Translation Kit
+        plugins: *cliff

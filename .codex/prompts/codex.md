@@ -1,0 +1,3 @@
+Discover the needed cliff operation with tool_search. For native work resolve spawn_agent, wait_agent and close_agent as needed. Check validate nativeDispatch:true and both cliff-translator and cliff-reviewer in spawn_agent.agent_type before apply(native:true). Use native:false for dedicated fallback when dispatch or a role is unavailable.
+
+Spawn a fresh isolated child per ticket in parallel using the exact agent_type and fork_context:false or fork_turns:none where supported. Send its UUID and relay the user's authorization for this ticket via local assignment.checkpoint submission. Wait for the batch, close finished agents where available and advance with cliff checkpoint(run) until done:true. Cancel stalled or failed runs with run and cancel:true before switching.

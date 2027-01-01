@@ -1,0 +1,57 @@
+CLIFF 1.2
+namespace: studio
+clan: scene
+source-language: en-US
+target-language: zh-CN
+info: "A selection screen and a live match in one file."
+standard: "Concise, direct and natural. No out-of-world explanations."
+dependency: ["scene-terms.zh-CN.cliff"]
+
+[match.select]
+context:: "Confirmation button. This choice cannot be changed."
+type: label
+emotion::
+max-width: 4
+
+<Confirm>
+source: "Lock in"
+target: "锁定"
+status: translated
+
+[match.team]
+context: "A teammate is distracted during the deciding round."
+
+<Confirm>
+source: "Lock in"
+target: "集中精神！"
+status: translated
+
+[match]
+context: "Between teammates on voice chat."
+type: dialogue
+emotion: [urgent, informal]
+
+<Hint>
+format: mf2
+source: "Hold the North Gate, {$name}!"
+target: "守住朔门，{$name}！"
+status: translated
+
+<Done>
+source: "Got it."
+target: "收到。"
+status: reviewed
+
+[docs]
+type: prompt
+context: "A help page explains how to make the selection permanent."
+
+<Confirm>
+source: "Lock in"
+target: "锁定此选项"
+status: translated
+
+<Blank>
+source: "Optional text"
+target: ""
+status: initial

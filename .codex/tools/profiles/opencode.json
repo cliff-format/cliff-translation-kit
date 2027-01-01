@@ -1,0 +1,62 @@
+{
+  "scan": {
+    "description": "Find paths, locales and errors for cliff_apply.",
+    "fields": {
+      "folder": "Directory only, e.g. projects/demo."
+    }
+  },
+  "read_batch": {
+    "description": "Inspect context and terms before refining a plugin request.",
+    "fields": {
+      "view": "pending by default. all includes existing targets. held shows exceptions.",
+      "continuation": "Send the returned token with the same path."
+    }
+  },
+  "apply": {
+    "description": "Use tasks alone for plugin dispatch to translation and independent review.",
+    "fields": {
+      "tasks": "One task per authorized output across locales.",
+      "tasks[].path": "Input path from scan.",
+      "tasks[].to": "Required prose locale. CLIFF uses header.",
+      "tasks[].output": "Fresh prose path. Default in place.",
+      "tasks[].ids": "Exact editable IDs, including resolved retries.",
+      "tasks[].revise": "Explicitly approved translated IDs only.",
+      "tasks[].reviewOnly": "Tracked draft review. Omit ids, output and revise.",
+      "brief": "Optional decisions, approvals or dated evidence. Specialists interpret independently.",
+      "parallel": "Concurrent specialists. Default 4.",
+      "native": "Omit. The adapter selects the specialist channel.",
+      "audit": "Read-only language audit of existing pairs.",
+      "dry_run": "Preview scheduling locally.",
+      "tasks[].samples": "Bounds for dynamic drafts and revisions.",
+      "tasks[].samples[].id": "Exact dynamic ID.",
+      "tasks[].samples[].cases": "Argument maps with bare variable names."
+    }
+  },
+  "validate": {
+    "description": "Check plugin channels, file validity and saved review coverage.",
+    "fields": {
+      "samples": "Array of {id,cases} for saved MF1/MF2 targets."
+    }
+  },
+  "render": {
+    "description": "Preview candidate wording and display width before cliff_apply.",
+    "fields": {
+      "cases": "Argument objects with variable names without $."
+    }
+  },
+  "checkpoint": {
+    "description": "Read or append progress across OpenCode sessions.",
+    "fields": {
+      "offset": "Next note offset.",
+      "append": "Markdown to append. Omit to read."
+    }
+  },
+  "glossary": {
+    "description": "Add authorized terms and refresh the resource before cliff_apply.",
+    "fields": {
+      "path": "Standard CLIFF 1.2 resource that uses the glossary.",
+      "glossary": "Linked file or new terms.<locale>.cliff.",
+      "revision": "Copy revision from read_batch(path) on the standard file."
+    }
+  }
+}

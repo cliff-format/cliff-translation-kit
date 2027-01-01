@@ -1,0 +1,38 @@
+CLIFF 1.2
+namespace: audit
+clan: panel
+source-language: en-US
+target-language: zh-CN
+
+[ui]
+type: prompt
+
+<Role>
+format: mf1
+source: "{role, select, admin {Hello {name}} other {Guest}}"
+target: "{role, select, admin {你好，{name}} other {访客}}"
+status: translated
+
+<Score>
+format: mf2
+source: "Score: {$amount :number minimumFractionDigits=2 maximumFractionDigits=2}"
+target: "分数：{$amount :number minimumFractionDigits=2 maximumFractionDigits=2}"
+status: translated
+
+<Name>
+format: mf2
+max-width: 4
+source: "Hi {$name}"
+target: "{$name}"
+status: translated
+
+<Optional>
+format: mf2
+source: "Optional"
+target: ""
+status: initial
+
+<Done>
+source: "Confirmed"
+target: "确认"
+status: reviewed

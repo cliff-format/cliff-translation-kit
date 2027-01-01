@@ -1,0 +1,15 @@
+CLIFF 1.2
+namespace: demo
+clan: terms
+source-language: en-US
+target-language: zh-CN
+variant: glossary
+
+[terms]
+
+<LunarHall>
+source: "Lunar Hall"
+target: "月光馆"
+type: proper-noun
+context: "虚构博物馆名称；按项目指定译名统一使用。"
+status: translated

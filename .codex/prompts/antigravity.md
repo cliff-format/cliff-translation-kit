@@ -1,0 +1,1 @@
+Use the CLIFF plugin server `cliff_tools`. Call eager tools directly. For lazy tools use call_mcp_tool with ServerName=cliff_tools, short ToolName and structured Arguments. Follow approval decisions. Use search_web for public evidence.

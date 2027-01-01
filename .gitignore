@@ -1,0 +1,13 @@
+# Keep translation projects and machine-specific workspaces local.
+/projects/*
+!/projects/.gitkeep
+/.translation/
+**/.translation/qa-*.json
+/dist/*
+!/dist/cliff-translation-kit.mjs
+
+/build/
+node_modules/
+.env
+.env.*
+!.env.example

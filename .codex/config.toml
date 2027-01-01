@@ -1,0 +1,80 @@
+project_doc_max_bytes = 0
+include_apps_instructions = false
+include_collaboration_mode_instructions = false
+include_environment_context = false
+include_permissions_instructions = false
+model = "gpt-6-luna"
+model_reasoning_effort = "low"
+model_instructions_file = "session.md"
+sandbox_mode = "workspace-write"
+web_search = "live"
+model_catalog_json = "catalog.json"
+
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 6
+[skills]
+include_instructions = false
+[skills.bundled]
+enabled = false
+[features]
+deferred_tool_world_state = false
+unified_exec_tty = false
+apps = false
+plugins = false
+memories = false
+image_generation = false
+defer_image_generation = true
+compact_filesystem_context = true
+view_image = false
+goals = false
+sleep_tool = false
+tool_suggest = false
+browser_use = false
+computer_use = false
+in_app_browser = false
+hooks = false
+remote_plugin = false
+shell_tool = false
+defer_current_time_tool = true
+omit_tool_namespace_descriptions = true
+
+[mcp_servers.node_repl]
+command = "node_repl.exe"
+enabled = false
+
+[mcp_servers.artifact_session]
+command = ""
+enabled = false
+
+[tools.experimental_request_user_input]
+enabled = false
+
+[mcp_servers.cliff]
+# Keep the session workspace as the working directory. Windows resolves launch.cmd.
+command = "./.codex/runtime/launch"
+env_vars = [
+  "CLIFF_REVIEWER", "CLIFF_TRANSLATOR",
+  "CODEX_MCP_NODE_PATH", "CODEX_BROWSER_USE_NODE_PATH", "CODEX_ELECTRON_RESOURCES_PATH",
+  "CODEX_APP_RUNTIME_CLI_PATH", "CODEX_CLI_PATH", "XDG_CACHE_HOME", "LOCALAPPDATA",
+]
+enabled = true
+required = true
+startup_timeout_sec = 20
+tool_timeout_sec = 600
+
+[mcp_servers.cliff.env]
+CLIFF_CODEX_CHANNEL = "coordination"
+
+[mcp_servers.assignment]
+command = "./.codex/runtime/launch"
+env_vars = [
+  "CODEX_MCP_NODE_PATH", "CODEX_BROWSER_USE_NODE_PATH", "CODEX_ELECTRON_RESOURCES_PATH",
+  "CODEX_APP_RUNTIME_CLI_PATH", "CODEX_CLI_PATH", "XDG_CACHE_HOME", "LOCALAPPDATA",
+]
+enabled_tools = ["checkpoint"]
+required = true
+startup_timeout_sec = 20
+
+[mcp_servers.assignment.env]
+CLIFF_CODEX_CHANNEL = "assignment"

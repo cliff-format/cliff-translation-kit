@@ -1,0 +1,60 @@
+{
+  "scan": {
+    "description": "List translation files and errors in the selected workspace folder."
+  },
+  "read_batch": {
+    "description": "Inspect context and approved terms for a selected workspace file.",
+    "fields": {
+      "continuation": "Request the next fragment of this path before editing."
+    }
+  },
+  "apply": {
+    "description": "Dispatch translation and review. Await write approval. In VS Code relay spawn objects to task. Wait for done:true before the next dispatch.",
+    "fields": {
+      "tasks": "One task per authorized output across locales.",
+      "tasks[].path": "Input path from scan.",
+      "tasks[].to": "Required prose locale. CLIFF uses header.",
+      "tasks[].output": "Fresh prose path. Default in place.",
+      "tasks[].ids": "Exact editable IDs, including resolved retries.",
+      "tasks[].revise": "Explicitly approved translated IDs only.",
+      "tasks[].reviewOnly": "Tracked draft review. Omit ids, output and revise.",
+      "brief": "Optional decisions, approvals or dated evidence. Specialists interpret independently.",
+      "parallel": "Concurrent specialists. Default 4.",
+      "native": "VS Code: true for native subagents. Omit in CLI.",
+      "audit": "Read-only language audit of existing pairs.",
+      "dry_run": "Preview scheduling locally.",
+      "tasks[].samples": "Bounds for dynamic drafts and revisions.",
+      "tasks[].samples[].id": "Exact dynamic ID.",
+      "tasks[].samples[].cases": "Argument maps with bare variable names."
+    }
+  },
+  "validate": {
+    "description": "Check workspace diagnostics and saved review coverage.",
+    "fields": {
+      "samples": "List of {id,cases} for saved messages."
+    }
+  },
+  "render": {
+    "description": "Preview a message with sample values and check its display width.",
+    "fields": {
+      "cases": "Argument maps such as [{\"count\":2}]. Omit $ from keys."
+    }
+  },
+  "checkpoint": {
+    "description": "Advance run after VS Code tasks return or record progress.",
+    "fields": {
+      "run": "Copy run from the latest dispatch.",
+      "cancel": "Stop the specified run.",
+      "offset": "Next note offset."
+    }
+  },
+  "glossary": {
+    "description": "Add approved terms and link the glossary with workspace write approval.",
+    "fields": {
+      "revision": "Copy revision from read_batch(path) on the standard file.",
+      "glossary": "Linked file or new terms.<locale>.cliff path.",
+      "authorized": "True only for approved terminology additions.",
+      "path": "Standard CLIFF 1.2 resource that uses the glossary."
+    }
+  }
+}

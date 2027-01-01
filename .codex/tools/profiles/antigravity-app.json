@@ -1,0 +1,67 @@
+{
+  "scan": {
+    "description": "Inventory this workspace by folder. Use returned paths for lazy calls.",
+    "fields": {
+      "folder": "Relative directory, e.g. projects/demo."
+    }
+  },
+  "read_batch": {
+    "description": "Inspect scene context and terms for a scanned path.",
+    "fields": {
+      "view": "pending by default. held shows exceptions. all includes protected entries.",
+      "continuation": "Pass the latest token and the same path for each fragment."
+    }
+  },
+  "apply": {
+    "description": "Dispatch translation and fresh review. Await approval and the completed result.",
+    "fields": {
+      "tasks": "One task per authorized output across locales.",
+      "tasks[].path": "Input path from scan.",
+      "tasks[].to": "Required prose locale. CLIFF uses header.",
+      "tasks[].output": "Fresh prose path. Default in place.",
+      "tasks[].ids": "Exact editable IDs, including resolved retries.",
+      "tasks[].revise": "Explicitly approved translated IDs only.",
+      "tasks[].reviewOnly": "Tracked draft review. Omit ids, output and revise.",
+      "brief": "Optional decisions, approvals or dated evidence. Specialists interpret independently.",
+      "parallel": "Concurrent specialists. Default 4.",
+      "native": "Set true for invoke_subagent tickets. False selects sampling or configured commands.",
+      "audit": "Read-only language audit of existing pairs.",
+      "dry_run": "Preview scheduling locally.",
+      "tasks[].samples": "Bounds for dynamic drafts and revisions.",
+      "tasks[].samples[].id": "Exact dynamic ID.",
+      "tasks[].samples[].cases": "Argument maps with bare variable names."
+    }
+  },
+  "validate": {
+    "description": "Check nativeDispatch, fallback channels, diagnostics and saved coverage.",
+    "fields": {
+      "samples": "Use [{id,cases}] for dynamic targets."
+    }
+  },
+  "render": {
+    "description": "Preview message branches and width with sample arguments.",
+    "fields": {
+      "cases": "Argument objects, e.g. [{\"name\":\"Li\"}] for {$name}."
+    }
+  },
+  "checkpoint": {
+    "description": "Advance run after all child submissions or update handoff notes.",
+    "fields": {
+      "name": "Record name without extension.",
+      "run": "Coordinator run ID from apply. Poll until done.",
+      "cancel": "Stop the specified run.",
+      "ticket": "Assigned child UUID.",
+      "answer": "Serialized child result.",
+      "offset": "Next note or ticket fragment offset."
+    }
+  },
+  "glossary": {
+    "description": "Link approved terms to a standard file. Await approval before refreshing both files.",
+    "fields": {
+      "path": "Standard CLIFF 1.2 resource that uses the glossary.",
+      "glossary": "Linked glossary or new terms.<locale>.cliff.",
+      "terms[].id": "New local term ID.",
+      "revision": "Copy revision from read_batch(path) on the standard file."
+    }
+  }
+}

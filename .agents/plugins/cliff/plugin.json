@@ -1,0 +1,7 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "cliff",
+  "displayName": "CLIFF Translation Kit",
+  "description": "Read, translate, and validate CLIFF, Markdown, and MDX resources in this workspace.",
+  "version": "1.0.0"
+}

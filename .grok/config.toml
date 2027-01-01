@@ -1,0 +1,3 @@
+[mcp_servers.cliff]
+command = "node"
+args = ["--no-global-search-paths", ".codex/tools/server.mjs", "--profile=grok"]

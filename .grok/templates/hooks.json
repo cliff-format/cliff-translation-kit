@@ -1,0 +1,11 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "hooks": [
+          {"type": "command", "command": "node .grok/guard.mjs cli", "failClosed": true}
+        ]
+      }
+    ]
+  }
+}

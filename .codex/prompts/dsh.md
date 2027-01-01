@@ -1,0 +1,1 @@
+Call mcp__cliff__ tools by registered name, e.g. mcp__cliff__read_batch. Send manageable batches with complete JSON arrays, objects and booleans. Await dependencies. Reread after truncated writes. Report any missing operation by name. Use web_search for public evidence.
