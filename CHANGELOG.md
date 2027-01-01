@@ -4,6 +4,8 @@
 
 ### Fixed
 
+- Ship English MCP tool documentation with every adapter and English
+  workspace and runtime guides with Codex.
 - Recognize Codex desktop project chats created by the app tool as native
   coordinators when the thread metadata confirms a session root.
 
