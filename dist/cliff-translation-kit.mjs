@@ -584,7 +584,7 @@ async function chooseWorkspace() {
       if (!selected) return null;
       console.log(accent('\n2/3  Choose a workspace directory'));
       console.log('Selected: ' + selected.map(a => a.label).join(', '));
-      const fallback = resolve('translation');
+      const fallback = join(homedir(), 'cliff-translate');
       console.log('Default directory: ' + fallback);
       console.log('Enter a path or leave it blank to use the default. Press Enter to install. ' + (terminal ? 'Press Tab to complete a path. ' : '') + 'Enter b to go back or q to quit.');
       while (true) {
